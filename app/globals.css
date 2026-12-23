@@ -348,68 +348,60 @@ button{cursor:pointer}
 }
 
 
-/* Consistent emoji artwork across Android, desktop and PNG export */
-.reaction-tray button img,
-.reaction-picker button img {
-  display: block !important;
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
-  pointer-events: none;
-  user-select: none;
-}
-.reaction-tray button img { width: 34px; height: 34px; }
-.reaction-picker button img { width: 26px; height: 26px; }
-@media(max-width:900px) {
-  .reaction-tray button img { width: clamp(27px, 7.4vw, 34px); height: clamp(27px, 7.4vw, 34px); }
-}
 
 
-
-
-/* Emoji assets are published under /public/assets for Next.js static serving. */
+/* Original transparent PNG reaction artwork from /assets. */
 .emoji-artwork {
   display:block!important;
-  width:30px!important;
-  height:30px!important;
-  object-fit:contain!important;
+  width:76px!important;
+  height:76px!important;
+  object-fit:cover!important;
+  object-position:center 68%!important;
   background:transparent!important;
-  mix-blend-mode:multiply;
+  mix-blend-mode:normal!important;
+  filter:none!important;
   pointer-events:none;
   user-select:none;
 }
 .reaction-tray {
   justify-content:space-evenly!important;
-  gap:3px!important;
+  gap:0!important;
   padding:0 12px!important;
 }
 .reaction-tray button {
-  flex:0 1 39px!important;
-  width:39px!important;
-  min-width:0!important;
-  height:44px!important;
+  flex:0 0 78px!important;
+  width:78px!important;
+  min-width:78px!important;
+  height:82px!important;
   padding:0!important;
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
 }
 .reaction-tray button .emoji-artwork {
-  width:30px!important;
-  height:30px!important;
+  width:76px!important;
+  height:76px!important;
 }
 .reaction-tray .reaction-plus {
-  flex:0 0 46px!important;
-  width:46px!important;
-  height:46px!important;
+  flex:0 0 76px!important;
+  width:76px!important;
+  height:76px!important;
   margin-left:4px!important;
 }
 .reaction-picker button .emoji-artwork {
-  width:26px!important;
-  height:26px!important;
+  width:54px!important;
+  height:54px!important;
+  object-fit:cover!important;
+  object-position:center 68%!important;
 }
 @media(max-width:700px) {
+  .reaction-tray button {
+    flex-basis:clamp(58px,9vw,78px)!important;
+    width:clamp(58px,9vw,78px)!important;
+    min-width:clamp(58px,9vw,78px)!important;
+  }
   .reaction-tray button .emoji-artwork {
-    width:clamp(26px,6.8vw,30px)!important;
-    height:clamp(26px,6.8vw,30px)!important;
+    width:clamp(58px,9vw,76px)!important;
+    height:clamp(58px,9vw,76px)!important;
   }
 }
