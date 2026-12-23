@@ -572,3 +572,20 @@ button{cursor:pointer}
     margin:0!important;
   }
 }
+
+
+/* Screenshot-to-reference final sizing: the tray width/position already match.
+   Increase the six visible emoji artworks ~14% and the + control ~8%;
+   preserve the existing evenly distributed slots and tray geometry. */
+@media (max-width:700px) {
+  .reaction-tray > button:not(.reaction-plus) .emoji-artwork {
+    width:50px!important;
+    height:50px!important;
+  }
+  .reaction-tray > .reaction-plus {
+    flex-basis:56px!important;
+    width:56px!important;
+    min-width:56px!important;
+    height:56px!important;
+  }
+}
