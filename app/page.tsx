@@ -11,6 +11,11 @@ import {
 type ChatMessage = { id: number; text: string; time: string; side: "left" | "right" };
 
 const reactions = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
+const reactionAssets: Record<string, string> = {
+  "👍": "1f44d", "❤️": "2764-fe0f", "😂": "1f602",
+  "😮": "1f62e", "😢": "1f622", "🙏": "1f64f"
+};
+const emojiImage = (emoji: string) => `https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/72x72/${reactionAssets[emoji] || "2728"}.png`;
 
 function IconButton({ children, onClick, label }: { children: React.ReactNode; onClick?: () => void; label: string }) {
   return <button className="icon-button" onClick={onClick} aria-label={label} title={label}>{children}</button>;
@@ -113,7 +118,7 @@ export default function Home() {
               <label className="field-label">Message text</label>
               <textarea className="text-input message-input" value={text} onChange={(e) => setText(e.target.value)} rows={3} />
               <div className="two-fields">
-                <div><label className="field-label">Timestamp</label><input className="text-input" value={time} onChange={(e) => setTime(e.target.value)} /></div>
+                <div><label className="field-label">Timestamp</label><input className="text-input time-input" type="time" step="60" value={time} onChange={(e) => setTime(e.target.value)} /></div>
                 <div><label className="field-label">Bubble type</label><div className="select-wrap"><select className="text-input" value="received" disabled><option value="received">Received</option></select><ChevronDown size={15} /></div></div>
               </div>
               <button className="add-message" onClick={addMessage}><Plus size={16} /> Add another message</button>
@@ -140,7 +145,7 @@ export default function Home() {
               <label className="toggle-row"><span><b>Reaction bar</b><small>Show emoji reactions above the message</small></span><input type="checkbox" checked={showReactions} onChange={(e) => setShowReactions(e.target.checked)} /></label>
               <label className="toggle-row"><span><b>Message context menu</b><small>Reply, forward, copy and more</small></span><input type="checkbox" checked={showMenu} onChange={(e) => setShowMenu(e.target.checked)} /></label>
               <div className="section-label section-spaced"><span>REACTION PICKER</span><i /></div>
-              <div className="reaction-picker">{reactions.map((emoji) => <button key={emoji} className={selectedReaction === emoji ? "chosen" : ""} onClick={() => setSelectedReaction(selectedReaction === emoji ? "" : emoji)}>{emoji}</button>)}</div>
+              <div className="reaction-picker">{reactions.map((emoji) => <button key={emoji} className={selectedReaction === emoji ? "chosen" : ""} onClick={() => setSelectedReaction(selectedReaction === emoji ? "" : emoji)}><img src={emojiImage(emoji)} alt={emoji} /></button>)}</div>
               <p className="helper-note">Select an emoji to display it as the active reaction.</p>
             </div>
           )}
@@ -156,7 +161,7 @@ export default function Home() {
                 <div className="wallpaper-glow glow-one" /><div className="wallpaper-glow glow-two" /><div className="wallpaper-glow glow-three" />
                 {showReactions && (
                   <div className="reaction-tray">
-                    {reactions.map((emoji) => <button key={emoji} onClick={() => setSelectedReaction(emoji)}>{emoji}</button>)}
+                    {reactions.map((emoji) => <button key={emoji} onClick={() => setSelectedReaction(emoji)} aria-label={emoji}><img src={emojiImage(emoji)} alt={emoji} crossOrigin="anonymous" /></button>)}
                     <button className="reaction-plus" onClick={() => setSelectedReaction(selectedReaction ? "" : "✨")}><Plus size={27} /></button>
                   </div>
                 )}
