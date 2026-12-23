@@ -346,3 +346,20 @@ button{cursor:pointer}
  .chat-content{top:57.8%!important;left:4.3%!important;width:70%!important}
  .context-menu{top:67.9%!important;left:4.4%!important;width:69.5%!important;height:31.5%!important}
 }
+
+
+/* Consistent emoji artwork across Android, desktop and PNG export */
+.reaction-tray button img,
+.reaction-picker button img {
+  display: block !important;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+.reaction-tray button img { width: 34px; height: 34px; }
+.reaction-picker button img { width: 26px; height: 26px; }
+@media(max-width:900px) {
+  .reaction-tray button img { width: clamp(27px, 7.4vw, 34px); height: clamp(27px, 7.4vw, 34px); }
+}
