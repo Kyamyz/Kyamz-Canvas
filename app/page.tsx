@@ -11,6 +11,16 @@ import {
 type ChatMessage = { id: number; text: string; time: string; side: "left" | "right" };
 
 const reactions = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
+const emojiAsset = (emoji: string) => {
+  const code = Array.from(emoji)
+    .map((char) => char.codePointAt(0)?.toString(16))
+    .filter((part) => part && part !== "fe0f")
+    .join("-");
+  return `https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${code}.svg`;
+}
+function EmojiArtwork({ emoji, className = "" }: { emoji: string; className?: string }) {
+  return <img className={className} src={emojiAsset(emoji)} alt={emoji} crossOrigin="anonymous" draggable={false} />;
+}
 function IconButton({ children, onClick, label }: { children: React.ReactNode; onClick?: () => void; label: string }) {
   return <button className="icon-button" onClick={onClick} aria-label={label} title={label}>{children}</button>;
 }
@@ -139,7 +149,7 @@ export default function Home() {
               <label className="toggle-row"><span><b>Reaction bar</b><small>Show emoji reactions above the message</small></span><input type="checkbox" checked={showReactions} onChange={(e) => setShowReactions(e.target.checked)} /></label>
               <label className="toggle-row"><span><b>Message context menu</b><small>Reply, forward, copy and more</small></span><input type="checkbox" checked={showMenu} onChange={(e) => setShowMenu(e.target.checked)} /></label>
               <div className="section-label section-spaced"><span>REACTION PICKER</span><i /></div>
-              <div className="reaction-picker">{reactions.map((emoji) => <button key={emoji} className={selectedReaction === emoji ? "chosen" : ""} onClick={() => setSelectedReaction(selectedReaction === emoji ? "" : emoji)}>{emoji}</button>)}</div>
+              <div className="reaction-picker">{reactions.map((emoji) => <button key={emoji} className={selectedReaction === emoji ? "chosen" : ""} onClick={() => setSelectedReaction(selectedReaction === emoji ? "" : emoji)} aria-label={emoji}><EmojiArtwork emoji={emoji} /></button>)}</div>
               <p className="helper-note">Select an emoji to display it as the active reaction.</p>
             </div>
           )}
@@ -155,7 +165,7 @@ export default function Home() {
                 <div className="wallpaper-glow glow-one" /><div className="wallpaper-glow glow-two" /><div className="wallpaper-glow glow-three" />
                 {showReactions && (
                   <div className="reaction-tray">
-                    {reactions.map((emoji) => <button key={emoji} onClick={() => setSelectedReaction(emoji)} aria-label={emoji}>{emoji}</button>)}
+                    {reactions.map((emoji) => <button key={emoji} onClick={() => setSelectedReaction(emoji)} aria-label={emoji}><EmojiArtwork emoji={emoji} /></button>)}
                     <button className="reaction-plus" onClick={() => setSelectedReaction(selectedReaction ? "" : "✨")}><Plus size={27} /></button>
                   </div>
                 )}
