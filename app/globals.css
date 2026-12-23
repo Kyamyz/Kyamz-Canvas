@@ -271,3 +271,78 @@ button{cursor:pointer}
   .chat-content{left:4.3%!important;width:70%!important}
   .reaction-tray{left:4.4%!important;width:82.7%!important}
 }
+
+
+/* Export-safe native emoji + spacing pass based on the latest mobile screenshot */
+.reaction-tray{
+  top:45.8%!important;
+  left:4.4%!important;
+  width:82.7%!important;
+  height:9.2%!important;
+  padding:0 12px!important;
+  justify-content:space-between!important;
+  gap:5px!important;
+}
+.reaction-tray button{
+  flex:0 1 38px!important;
+  width:38px!important;
+  min-width:0!important;
+  height:42px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0!important;
+  font-family: "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif!important;
+  font-size:27px!important;
+  line-height:1!important;
+}
+.reaction-tray .reaction-plus{
+  flex:0 0 48px!important;
+  width:48px!important;
+  height:48px!important;
+  margin-left:4px!important;
+}
+.reaction-tray .reaction-plus svg{width:23px!important;height:23px!important}
+.chat-content{
+  top:57.8%!important;
+  left:4.3%!important;
+  width:70%!important;
+}
+.message-bubble{
+  padding:9px 12px 9px!important;
+  font-size:16px!important;
+  line-height:1.38!important;
+  border-radius:14px 14px 14px 2px!important;
+}
+.message-bubble small{font-size:11px!important}
+.context-menu{
+  top:67.9%!important;
+  left:4.4%!important;
+  width:69.5%!important;
+  height:31.5%!important;
+  border-radius:19px!important;
+}
+.menu-item{
+  height:20%!important;
+  padding:0 7% 0 6.5%!important;
+  font-size:17px!important;
+}
+.menu-item svg{width:25px!important;height:25px!important}
+.reaction-picker button{
+  font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  font-size:23px;
+}
+.reaction-picker button img{display:none!important}
+@media(max-width:900px){
+ .reaction-tray{top:45.8%!important;height:9.2%!important}
+ .chat-content{top:57.8%!important}
+ .context-menu{top:67.9%!important;height:31.5%!important}
+ .reaction-tray button{font-size:clamp(22px,6.2vw,27px)!important}
+ .message-bubble{font-size:clamp(14px,3.7vw,16px)!important}
+ .menu-item{font-size:clamp(14px,3.95vw,17px)!important}
+}
+@media(max-width:700px){
+ .reaction-tray{top:45.8%!important;left:4.4%!important;width:82.7%!important;height:9.2%!important}
+ .chat-content{top:57.8%!important;left:4.3%!important;width:70%!important}
+ .context-menu{top:67.9%!important;left:4.4%!important;width:69.5%!important;height:31.5%!important}
+}
