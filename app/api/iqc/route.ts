@@ -76,7 +76,7 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const text = (url.searchParams.get("text") || "tahu dan tempe is good, tahu diri is better").slice(0, 500);
   const requestedTime = url.searchParams.get("time") || "09:02";
-  const time = /^([01]\\d|2[0-3]):[0-5]\\d$/.test(requestedTime) ? requestedTime : "09:02";
+  const time = /^([01]\d|2[0-3]):[0-5]\d$/.test(requestedTime) ? requestedTime : "09:02";
   return renderImage(text, time);
 }
 
@@ -87,6 +87,6 @@ export async function POST(request: Request) {
   catch { return Response.json({ error: "Body must be valid JSON" }, { status: 400 }); }
   const text = String(body.text || "tahu dan tempe is good, tahu diri is better").slice(0, 500);
   const requestedTime = String(body.time || "09:02");
-  const time = /^([01]\\d|2[0-3]):[0-5]\\d$/.test(requestedTime) ? requestedTime : "09:02";
+  const time = /^([01]\d|2[0-3]):[0-5]\d$/.test(requestedTime) ? requestedTime : "09:02";
   return renderImage(text, time);
 }
