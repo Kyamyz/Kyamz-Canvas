@@ -5,6 +5,13 @@ export const runtime = "edge";
 export const dynamic = "force-dynamic";
 
 const reactions = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
+const emojiAsset = (emoji: string) => {
+  const code = Array.from(emoji)
+    .map((char) => char.codePointAt(0)?.toString(16))
+    .filter((part) => part && part !== "fe0f")
+    .join("-");
+  return `https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${code}.svg`;
+}
 const menuItems: [string, string, boolean][] = [
   ["Membalas", "↶", false],
   ["Teruskan", "↪", false],
@@ -44,7 +51,7 @@ function renderImage(text: string, time: string) {
   return new ImageResponse(
     h("div", { style: rootStyle },
       h("div", { style: reactionStyle },
-        ...reactions.map((emoji) => h("span", { key: emoji, style: { fontSize: 58 } }, emoji)),
+        ...reactions.map((emoji) => h("img", { key: emoji, src: emojiAsset(emoji), width: 58, height: 58, style: { width: 58, height: 58, objectFit: "contain" } })),
         h("div", { style: {
           width: 112, height: 112, borderRadius: 60, background: "#1d2220",
           display: "flex", alignItems: "center", justifyContent: "center",
