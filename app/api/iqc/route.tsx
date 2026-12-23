@@ -11,7 +11,7 @@ function unauthorized(request: Request) {
   return request.headers.get("authorization") !== `Bearer ${expected}`;
 }
 
-function renderImage(text: string, time: string) {
+const menuItems: [string, string, boolean][] = [\n  ["Membalas", "↶", false],\n  ["Teruskan", "↪", false],\n  ["Salin", "▢", false],\n  ["Beri Bintang", "☆", false],\n  ["Hapus", "♜", true]\n];\n\nfunction renderImage(text: string, time: string) {
   return new ImageResponse(
     (
       <div style={{
@@ -45,13 +45,7 @@ function renderImage(text: string, time: string) {
           borderRadius: 34, background: "#222624", overflow: "hidden",
           display: "flex", flexDirection: "column"
         }}>
-          {[
-            ["Membalas", "↶", false],
-            ["Teruskan", "↪", false],
-            ["Salin", "▢", false],
-            ["Beri Bintang", "☆", false],
-            ["Hapus", "♜", true]
-          ].map(([label, icon, danger], index) => (
+          {menuItems.map(([label, icon, danger], index) => (
             <div key={label as string} style={{
               height: 102, minHeight: 102, display: "flex", alignItems: "center",
               justifyContent: "space-between", padding: "0 47px 0 39px",
