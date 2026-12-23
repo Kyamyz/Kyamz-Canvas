@@ -405,3 +405,27 @@ button{cursor:pointer}
     height:clamp(58px,9vw,76px)!important;
   }
 }
+
+
+/* Final reaction normalization: compensate for transparent padding inside each PNG.
+   Keep a common visual size like the iPhone reference, not a common image-box size. */
+.reaction-tray button .emoji-artwork {
+  width:76px!important;
+  height:76px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform-origin:center center!important;
+}
+.reaction-tray button:nth-child(1) .emoji-artwork { transform:scale(.98)!important; }
+.reaction-tray button:nth-child(2) .emoji-artwork { transform:scale(.98)!important; }
+.reaction-tray button:nth-child(3) .emoji-artwork { transform:scale(.86)!important; }
+.reaction-tray button:nth-child(4) .emoji-artwork { transform:scale(.62)!important; }
+.reaction-tray button:nth-child(5) .emoji-artwork { transform:scale(.62)!important; }
+.reaction-tray button:nth-child(6) .emoji-artwork { transform:scale(.98)!important; }
+.reaction-picker button .emoji-artwork {
+  width:54px!important;
+  height:54px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:none!important;
+}
