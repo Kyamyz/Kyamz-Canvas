@@ -589,3 +589,40 @@ button{cursor:pointer}
     height:56px!important;
   }
 }
+
+
+/* Reference screenshot correction: larger emoji artwork, compact plus control.
+   The six emoji keep equal-width slots; the plus button must not consume an
+   oversized seventh slot. */
+@media (max-width:700px) {
+  .reaction-tray {
+    padding-left:10px!important;
+    padding-right:10px!important;
+    gap:0!important;
+  }
+  .reaction-tray > button:not(.reaction-plus) {
+    flex:1 1 0!important;
+    width:auto!important;
+    min-width:0!important;
+    height:100%!important;
+    overflow:visible!important;
+  }
+  .reaction-tray > button:not(.reaction-plus) .emoji-artwork {
+    width:60px!important;
+    height:60px!important;
+    max-width:none!important;
+    max-height:none!important;
+    object-fit:contain!important;
+  }
+  .reaction-tray > .reaction-plus {
+    flex:0 0 44px!important;
+    width:44px!important;
+    min-width:44px!important;
+    height:44px!important;
+    margin:0 0 0 2px!important;
+  }
+  .reaction-tray > .reaction-plus svg {
+    width:22px!important;
+    height:22px!important;
+  }
+}
