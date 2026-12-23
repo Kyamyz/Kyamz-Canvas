@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import {
-  ArrowDown, ArrowLeft, ArrowUpRight, Check, ChevronDown, Copy, Download,
+  ArrowDown, Check, ChevronDown, Copy, Download, Forward,
   Ellipsis, ImagePlus, MessageCircle, MoreHorizontal, Plus, Reply, RotateCcw,
   Send, Settings2, Star, Trash2, X
 } from "lucide-react";
@@ -149,19 +149,19 @@ export default function Home() {
         </aside>
 
         <section className="preview-area">
-          <div className="preview-heading"><div><span className="eyebrow">LIVE CANVAS</span><h2>Preview</h2></div><span className="preview-size">390 × 844 <span>•</span> 2× PNG</span></div>
+          <div className="preview-heading"><div><span className="eyebrow">LIVE CANVAS</span><h2>Preview</h2></div><span className="preview-size">864 × 1536 <span>•</span> PNG</span></div>
           <div className="preview-stage">
             <div className="phone-frame" ref={previewRef}>
               <div className="chat-wallpaper" style={wallpaper ? { backgroundImage: `linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),url("${wallpaper}")` } : undefined}>
                 <div className="wallpaper-glow glow-one" /><div className="wallpaper-glow glow-two" /><div className="wallpaper-glow glow-three" />
-                <div className="chat-top">
-                  <ArrowLeft size={22} />
-                  <div className="avatar">{(contact.trim()[0] || "A").toUpperCase()}</div>
-                  <div className="contact-meta"><b>{contact || "Contact name"}</b><span>{status || " "}</span></div>
-                  <div className="chat-actions"><MoreHorizontal size={22} /></div>
-                </div>
+                {showReactions && (
+                  <div className="reaction-tray">
+                    {reactions.map((emoji) => <button key={emoji} onClick={() => setSelectedReaction(emoji)}>{emoji}</button>)}
+                    <button className="reaction-plus" onClick={() => setSelectedReaction(selectedReaction ? "" : "✨")}><Plus size={27} /></button>
+                  </div>
+                )}
                 <div className="chat-content">
-                  {allMessages.map((item, index) => (
+                  {allMessages.map((item) => (
                     <div className={`message-row ${item.side === "right" ? "sent-row" : ""}`} key={item.id}>
                       <div className={`message-bubble ${item.side === "right" ? "sent-bubble" : ""}`}>
                         <span>{item.text}</span><small>{item.time}{item.side === "right" && <Check size={12} />}</small>
@@ -169,17 +169,11 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                {showReactions && (
-                  <div className="reaction-tray">
-                    {reactions.map((emoji) => <button key={emoji} onClick={() => setSelectedReaction(emoji)}>{emoji}</button>)}
-                    <button className="reaction-plus" onClick={() => setSelectedReaction(selectedReaction ? "" : "✨")}><Plus size={27} /></button>
-                  </div>
-                )}
                 {selectedReaction && <div className="active-reaction">{selectedReaction}</div>}
                 {showMenu && (
                   <div className="context-menu">
                     <div className="menu-item"><span>Membalas</span><Reply size={25} /></div>
-                    <div className="menu-item"><span>Teruskan</span><ArrowUpRight size={25} /></div>
+                    <div className="menu-item"><span>Teruskan</span><Forward size={25} /></div>
                     <div className="menu-item"><span>Salin</span><Copy size={24} /></div>
                     <div className="menu-item"><span>Beri Bintang</span><Star size={25} /></div>
                     <div className="menu-item delete-item"><span>Hapus</span><Trash2 size={24} /></div>
