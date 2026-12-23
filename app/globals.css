@@ -470,3 +470,67 @@ button{cursor:pointer}
   height:48px!important;
   margin-left:4px!important;
 }
+
+
+/* Reference-matched reaction row: fixed slots, even gaps, optical emoji sizing. */
+.reaction-tray {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  box-sizing:border-box!important;
+  padding:0 14px!important;
+  gap:0!important;
+  overflow:visible!important;
+}
+.reaction-tray > button:not(.reaction-plus) {
+  flex:0 0 64px!important;
+  width:64px!important;
+  min-width:64px!important;
+  height:100%!important;
+  padding:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:visible!important;
+}
+.reaction-tray > button:not(.reaction-plus) .emoji-artwork {
+  display:block!important;
+  width:64px!important;
+  height:64px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:none!important;
+}
+/* The source PNGs have different transparent canvas margins.
+   Scale only the padded thumbs-up, heart, and folded-hands artwork. */
+.reaction-tray > button:nth-child(1) .emoji-artwork { transform:scale(1.72)!important; }
+.reaction-tray > button:nth-child(2) .emoji-artwork { transform:scale(1.62)!important; }
+.reaction-tray > button:nth-child(3) .emoji-artwork { transform:scale(1.00)!important; }
+.reaction-tray > button:nth-child(4) .emoji-artwork { transform:scale(.92)!important; }
+.reaction-tray > button:nth-child(5) .emoji-artwork { transform:scale(.92)!important; }
+.reaction-tray > button:nth-child(6) .emoji-artwork { transform:scale(1.72)!important; }
+.reaction-tray > .reaction-plus {
+  flex:0 0 76px!important;
+  width:76px!important;
+  min-width:76px!important;
+  height:76px!important;
+  margin:0!important;
+}
+@media(max-width:700px) {
+  .reaction-tray { padding-left:12px!important;padding-right:12px!important; }
+  .reaction-tray > button:not(.reaction-plus) {
+    flex-basis:clamp(42px,7.4vw,64px)!important;
+    width:clamp(42px,7.4vw,64px)!important;
+    min-width:clamp(42px,7.4vw,64px)!important;
+  }
+  .reaction-tray > button:not(.reaction-plus) .emoji-artwork {
+    width:clamp(42px,7.4vw,64px)!important;
+    height:clamp(42px,7.4vw,64px)!important;
+  }
+  .reaction-tray > .reaction-plus {
+    flex-basis:clamp(46px,8.8vw,76px)!important;
+    width:clamp(46px,8.8vw,76px)!important;
+    min-width:clamp(46px,8.8vw,76px)!important;
+    height:clamp(46px,8.8vw,76px)!important;
+  }
+}
