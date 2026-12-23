@@ -11,15 +11,16 @@ import {
 type ChatMessage = { id: number; text: string; time: string; side: "left" | "right" };
 
 const reactions = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
-const emojiAsset = (emoji: string) => {
-  const code = Array.from(emoji)
-    .map((char) => char.codePointAt(0)?.toString(16))
-    .filter((part) => part && part !== "fe0f")
-    .join("-");
-  return `https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${code}.svg`;
-}
+const emojiAssets: Record<string, string> = {
+  "👍": "/assets/2aa2676bfca71547262dc2454bba1f5f.jpg",
+  "😂": "/assets/47068227c09686101b2eb59859191da5.jpg",
+  "😮": "/assets/a7bb454e8734ba10c9688ba4bbd55467.jpg",
+  "❤️": "/assets/c3857a5ab48f354eb977e3881cb177ff.jpg",
+  "🙏": "/assets/f06285580eee12fb04c485ccaaa75146.jpg",
+  "😢": "/assets/f233fb3e3868709f06800ad50cc71d21.jpg"
+};
 function EmojiArtwork({ emoji, className = "" }: { emoji: string; className?: string }) {
-  return <img className={className} src={emojiAsset(emoji)} alt={emoji} crossOrigin="anonymous" draggable={false} />;
+  return <img className={`emoji-artwork ${className}`} src={emojiAssets[emoji] || ""} alt={emoji} draggable={false} />;
 }
 function IconButton({ children, onClick, label }: { children: React.ReactNode; onClick?: () => void; label: string }) {
   return <button className="icon-button" onClick={onClick} aria-label={label} title={label}>{children}</button>;
@@ -162,6 +163,11 @@ export default function Home() {
           <div className="preview-stage">
             <div className="phone-frame" ref={previewRef}>
               <div className="chat-wallpaper" style={wallpaper ? { backgroundImage: `linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),url("${wallpaper}")` } : undefined}>
+                <svg className="emoji-filter-defs" aria-hidden="true" focusable="false">
+                  <defs><filter id="emoji-white-key" colorInterpolationFilters="sRGB">
+                    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.00392 -0.00392 -0.00392 0 2.99" />
+                  </filter></defs>
+                </svg>
                 <div className="wallpaper-glow glow-one" /><div className="wallpaper-glow glow-two" /><div className="wallpaper-glow glow-three" />
                 {showReactions && (
                   <div className="reaction-tray">
