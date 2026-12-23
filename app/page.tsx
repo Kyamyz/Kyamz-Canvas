@@ -163,11 +163,6 @@ export default function Home() {
           <div className="preview-stage">
             <div className="phone-frame" ref={previewRef}>
               <div className="chat-wallpaper" style={wallpaper ? { backgroundImage: `linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),url("${wallpaper}")` } : undefined}>
-                <svg className="emoji-filter-defs" aria-hidden="true" focusable="false">
-                  <defs><filter id="emoji-white-key" colorInterpolationFilters="sRGB">
-                    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.00392 -0.00392 -0.00392 0 2.99" />
-                  </filter></defs>
-                </svg>
                 <div className="wallpaper-glow glow-one" /><div className="wallpaper-glow glow-two" /><div className="wallpaper-glow glow-three" />
                 {showReactions && (
                   <div className="reaction-tray">
