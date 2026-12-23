@@ -534,3 +534,41 @@ button{cursor:pointer}
     height:clamp(46px,8.8vw,76px)!important;
   }
 }
+
+
+/* Final optical correction against the supplied iPhone screenshot.
+   Keep the existing tray geometry; only normalize the visible artwork. */
+@media (max-width:700px) {
+  .reaction-tray > button:not(.reaction-plus) {
+    flex:1 1 0!important;
+    width:auto!important;
+    min-width:0!important;
+    height:100%!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    overflow:visible!important;
+  }
+  .reaction-tray > button:not(.reaction-plus) .emoji-artwork {
+    width:44px!important;
+    height:44px!important;
+    max-width:none!important;
+    max-height:none!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    transform-origin:center center!important;
+  }
+  .reaction-tray > button:nth-child(1) .emoji-artwork { transform:scale(1.40)!important; }
+  .reaction-tray > button:nth-child(2) .emoji-artwork { transform:scale(1.48)!important; }
+  .reaction-tray > button:nth-child(3) .emoji-artwork { transform:scale(.86)!important; }
+  .reaction-tray > button:nth-child(4) .emoji-artwork { transform:scale(.66)!important; }
+  .reaction-tray > button:nth-child(5) .emoji-artwork { transform:scale(.70)!important; }
+  .reaction-tray > button:nth-child(6) .emoji-artwork { transform:scale(1.40)!important; }
+  .reaction-tray > .reaction-plus {
+    flex:0 0 52px!important;
+    width:52px!important;
+    min-width:52px!important;
+    height:52px!important;
+    margin:0!important;
+  }
+}
