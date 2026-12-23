@@ -12,12 +12,12 @@ type ChatMessage = { id: number; text: string; time: string; side: "left" | "rig
 
 const reactions = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
 const emojiAssets: Record<string, string> = {
-  "👍": "/assets/2aa2676bfca71547262dc2454bba1f5f.jpg",
-  "😂": "/assets/47068227c09686101b2eb59859191da5.jpg",
-  "😮": "/assets/a7bb454e8734ba10c9688ba4bbd55467.jpg",
-  "❤️": "/assets/c3857a5ab48f354eb977e3881cb177ff.jpg",
-  "🙏": "/assets/f06285580eee12fb04c485ccaaa75146.jpg",
-  "😢": "/assets/f233fb3e3868709f06800ad50cc71d21.jpg"
+  "👍": "/assets/1797999043881.png",
+  "❤️": "/assets/1797999029445.png",
+  "😂": "/assets/1797999005909.png",
+  "😮": "/assets/1797998986751.png",
+  "😢": "/assets/1797998960196.png",
+  "🙏": "/assets/1797998947167.png"
 };
 function EmojiArtwork({ emoji, className = "" }: { emoji: string; className?: string }) {
   return <img className={`emoji-artwork ${className}`} src={emojiAssets[emoji] || ""} alt={emoji} draggable={false} />;
