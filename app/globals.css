@@ -429,3 +429,44 @@ button{cursor:pointer}
   object-position:center!important;
   transform:none!important;
 }
+
+
+/* Optical sizing pass: normalize the visible artwork, not the PNG canvas. */
+.reaction-tray {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:0!important;
+  padding:0 12px!important;
+  overflow:visible!important;
+}
+.reaction-tray > button:not(.reaction-plus) {
+  flex:1 1 0!important;
+  min-width:0!important;
+  width:auto!important;
+  height:100%!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0!important;
+}
+.reaction-tray > button:not(.reaction-plus) .emoji-artwork {
+  width:76px!important;
+  height:76px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform-origin:center center!important;
+}
+.reaction-tray > button:nth-child(1) .emoji-artwork { transform:scale(1.28)!important; }
+.reaction-tray > button:nth-child(2) .emoji-artwork { transform:scale(1.28)!important; }
+.reaction-tray > button:nth-child(3) .emoji-artwork { transform:scale(.70)!important; }
+.reaction-tray > button:nth-child(4) .emoji-artwork { transform:scale(.43)!important; }
+.reaction-tray > button:nth-child(5) .emoji-artwork { transform:scale(.43)!important; }
+.reaction-tray > button:nth-child(6) .emoji-artwork { transform:scale(1.28)!important; }
+.reaction-tray > .reaction-plus {
+  flex:0 0 48px!important;
+  width:48px!important;
+  min-width:48px!important;
+  height:48px!important;
+  margin-left:4px!important;
+}
