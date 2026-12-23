@@ -363,3 +363,58 @@ button{cursor:pointer}
 @media(max-width:900px) {
   .reaction-tray button img { width: clamp(27px, 7.4vw, 34px); height: clamp(27px, 7.4vw, 34px); }
 }
+
+
+/* Use the repository's own emoji artwork and key out its white JPG canvas. */
+.emoji-filter-defs {
+  position:absolute;
+  width:0;
+  height:0;
+  overflow:hidden;
+}
+.emoji-artwork {
+  display:block !important;
+  width:31px !important;
+  height:31px !important;
+  object-fit:contain !important;
+  background:transparent !important;
+  filter:url(#emoji-white-key);
+  mix-blend-mode:normal;
+  pointer-events:none;
+  user-select:none;
+}
+.reaction-tray {
+  justify-content:space-evenly!important;
+  gap:2px!important;
+  padding:0 13px!important;
+}
+.reaction-tray button {
+  flex:0 1 40px!important;
+  width:40px!important;
+  min-width:0!important;
+  height:44px!important;
+  padding:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.reaction-tray button .emoji-artwork {
+  width:31px!important;
+  height:31px!important;
+}
+.reaction-tray .reaction-plus {
+  flex:0 0 46px!important;
+  width:46px!important;
+  height:46px!important;
+  margin-left:5px!important;
+}
+.reaction-picker button .emoji-artwork {
+  width:27px!important;
+  height:27px!important;
+}
+@media(max-width:700px) {
+  .reaction-tray button .emoji-artwork {
+    width:clamp(27px,7vw,31px)!important;
+    height:clamp(27px,7vw,31px)!important;
+  }
+}
