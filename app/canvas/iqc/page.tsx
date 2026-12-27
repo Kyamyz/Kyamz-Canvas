@@ -62,7 +62,7 @@ export default function Home() {
         backgroundColor: "#111312"
       });
       const link = document.createElement("a");
-      link.download = "iqc-maker-chat.png";
+      link.download = "kyamz-canvas-iqc.png";
       link.href = dataUrl;
       link.click();
     } catch (error) {
@@ -85,7 +85,7 @@ export default function Home() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="Kembali ke Canvas All">
+        <a className="brand" href="/" aria-label="Kembali ke Kyamz Canvas">
           <span className="brand-mark"><MessageCircle size={19} strokeWidth={2.5} /></span>
           <span>Kyamz <span className="brand-light">Canvas</span><small>IQC MAKER / CHAT MOCKUP</small></span>
         </a>
