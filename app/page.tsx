@@ -1,201 +1,52 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-import { toPng } from "html-to-image";
-import {
-  ArrowDown, Check, ChevronDown, Copy, Download, Forward,
-  Ellipsis, ImagePlus, MessageCircle, MoreHorizontal, Plus, Reply, RotateCcw,
-  Send, Settings2, Star, Trash2, X
-} from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, WandSparkles, MessageCircle, Image, Type, Layers3, Sparkles, Shapes, Clock3, Palette } from "lucide-react";
 
-type ChatMessage = { id: number; text: string; time: string; side: "left" | "right" };
-
-const reactions = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
-const emojiAssets: Record<string, string> = {
-  "👍": "/assets/1797999043881.png",
-  "❤️": "/assets/1797999029445.png",
-  "😂": "/assets/1797999005909.png",
-  "😮": "/assets/1797998986751.png",
-  "😢": "/assets/1797998960196.png",
-  "🙏": "/assets/1797998947167.png"
-};
-function EmojiArtwork({ emoji, className = "" }: { emoji: string; className?: string }) {
-  return <img className={`emoji-artwork ${className}`} src={emojiAssets[emoji] || ""} alt={emoji} draggable={false} />;
-}
-function IconButton({ children, onClick, label }: { children: React.ReactNode; onClick?: () => void; label: string }) {
-  return <button className="icon-button" onClick={onClick} aria-label={label} title={label}>{children}</button>;
-}
+const tools = [
+  { title: "IQC Maker", description: "Buat mockup percakapan bergaya chat dengan kontrol detail dan ekspor PNG.", href: "/canvas/iqc", icon: MessageCircle, tag: "Available", active: true },
+  { title: "Image Canvas", description: "Ruang kerja untuk membuat dan menyusun visual.", href: "#tools", icon: Image, tag: "Coming soon" },
+  { title: "Typography", description: "Eksplorasi tipografi, layout teks, dan komposisi.", href: "#tools", icon: Type, tag: "Coming soon" },
+  { title: "Layer Studio", description: "Kelola elemen desain dalam satu kanvas.", href: "#tools", icon: Layers3, tag: "Coming soon" },
+  { title: "Shape Builder", description: "Bentuk, susun, dan kreasikan elemen grafis.", href: "#tools", icon: Shapes, tag: "Coming soon" },
+  { title: "Color Lab", description: "Temukan kombinasi warna untuk karya berikutnya.", href: "#tools", icon: Palette, tag: "Coming soon" }
+];
 
 export default function Home() {
-  const [contact, setContact] = useState("Alex");
-  const [status, setStatus] = useState("online");
-  const [text, setText] = useState("tahu dan tempe is good, tahu diri is better");
-  const [time, setTime] = useState("09:02");
-  const [showReactions, setShowReactions] = useState(true);
-  const [showMenu, setShowMenu] = useState(true);
-  const [selectedReaction, setSelectedReaction] = useState("");
-  const [wallpaper, setWallpaper] = useState("");
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [activeTab, setActiveTab] = useState<"message" | "style">("message");
-  const [exporting, setExporting] = useState(false);
-  const previewRef = useRef<HTMLDivElement>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
-
-  const allMessages = useMemo(() => [
-    { id: 1, text, time, side: "left" as const },
-    ...messages
-  ], [text, time, messages]);
-
-  const addMessage = () => {
-    setMessages((items) => [...items, { id: Date.now(), text: "Tulis pesan baru di sini...", time: "09:03", side: "left" }]);
-  };
-
-  const updateExtra = (id: number, patch: Partial<ChatMessage>) => {
-    setMessages((items) => items.map((item) => item.id === id ? { ...item, ...patch } : item));
-  };
-
-  const exportImage = async () => {
-    if (!previewRef.current || exporting) return;
-    setExporting(true);
-    try {
-      const dataUrl = await toPng(previewRef.current, {
-        cacheBust: true,
-        pixelRatio: 2,
-        backgroundColor: "#111312"
-      });
-      const link = document.createElement("a");
-      link.download = "iqc-maker-chat.png";
-      link.href = dataUrl;
-      link.click();
-    } catch (error) {
-      console.error("Export failed", error);
-      alert("Export PNG gagal. Coba refresh halaman, lalu export kembali.");
-    } finally {
-      setExporting(false);
-    }
-  };
-
-  const chooseWallpaper = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) return;
-    const reader = new FileReader();
-    reader.onload = () => setWallpaper(String(reader.result));
-    reader.readAsDataURL(file);
-  };
-
   return (
-    <main className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="#" aria-label="IQC Maker home">
-          <span className="brand-mark"><MessageCircle size={19} strokeWidth={2.5} /></span>
-          <span>iqc<span className="brand-light">maker</span><small>CHAT MOCKUP STUDIO</small></span>
-        </a>
-        <div className="topbar-right">
-          <span className="saved-state"><span className="live-dot" /> All changes saved</span>
-          <button className="export-button" onClick={exportImage} disabled={exporting}>
-            <Download size={16} /> {exporting ? "Exporting..." : "Export PNG"}
-          </button>
-        </div>
+    <main className="canvas-home">
+      <header className="canvas-nav">
+        <Link href="/" className="canvas-brand"><span className="canvas-brand-icon"><WandSparkles size={19}/></span><span>canvas<span>all</span><small>CREATIVE WORKSPACE</small></span></Link>
+        <nav><a href="#tools">Explore tools</a><a href="#about">About</a></nav>
+        <a className="nav-cta" href="#tools">Open workspace <ArrowUpRight size={15}/></a>
       </header>
 
-      <section className="workspace">
-        <aside className="editor-panel">
-          <div className="panel-heading">
-            <div><span className="eyebrow">WORKSPACE</span><h1>Make it yours.</h1><p>Build a chat mockup, down to every detail.</p></div>
-            <span className="version-pill">BETA</span>
+      <section className="canvas-hero">
+        <div className="hero-orb orb-a"/><div className="hero-orb orb-b"/>
+        <div className="hero-copy">
+          <div className="hero-kicker"><span className="kicker-dot"/> ONE SPACE. MANY POSSIBILITIES.</div>
+          <h1>Your ideas,<br/><em>in one canvas.</em></h1>
+          <p>Ruang kreatif serbaguna untuk membuat, mengedit, dan menyusun berbagai karya visual. Semua tools dalam satu tempat yang rapi.</p>
+          <div className="hero-actions"><a href="#tools" className="primary-cta">Explore canvas <ArrowUpRight size={17}/></a><span><Sparkles size={15}/> Simple tools, limitless ideas</span></div>
+        </div>
+        <div className="hero-art" aria-hidden="true">
+          <div className="art-window">
+            <div className="art-window-top"><span/><span/><span/><b>CANVAS / WORKSPACE</b></div>
+            <div className="art-grid"><div className="art-tile tile-main"><WandSparkles size={27}/><b>CREATE<br/>SOMETHING<br/><i>GREAT.</i></b><small>YOUR NEXT IDEA STARTS HERE</small></div><div className="art-tile tile-pink"><Sparkles size={24}/></div><div className="art-tile tile-line"><span/><span/><span/></div><div className="art-tile tile-green"><Layers3 size={25}/><b>Layers<br/>of ideas.</b></div></div>
+            <div className="art-window-foot"><span>∞ CREATIVE SPACE</span><span>READY TO CREATE ↗</span></div>
           </div>
-
-          <div className="tab-switch">
-            <button className={activeTab === "message" ? "active" : ""} onClick={() => setActiveTab("message")}><MessageCircle size={15} /> Content</button>
-            <button className={activeTab === "style" ? "active" : ""} onClick={() => setActiveTab("style")}><Settings2 size={15} /> Appearance</button>
-          </div>
-
-          {activeTab === "message" ? (
-            <div className="form-content">
-              <div className="section-label"><span>CONTACT DETAILS</span><i /></div>
-              <label className="field-label">Contact name</label>
-              <input className="text-input" value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Contact name" />
-              <label className="field-label">Contact status</label>
-              <input className="text-input" value={status} onChange={(e) => setStatus(e.target.value)} placeholder="online" />
-
-              <div className="section-label section-spaced"><span>CHAT MESSAGE</span><i /></div>
-              <label className="field-label">Message text</label>
-              <textarea className="text-input message-input" value={text} onChange={(e) => setText(e.target.value)} rows={3} />
-              <div className="two-fields">
-                <div><label className="field-label">Timestamp</label><input className="text-input time-input" type="time" step="60" value={time} onChange={(e) => setTime(e.target.value)} /></div>
-                <div><label className="field-label">Bubble type</label><div className="select-wrap"><select className="text-input" value="received" disabled><option value="received">Received</option></select><ChevronDown size={15} /></div></div>
-              </div>
-              <button className="add-message" onClick={addMessage}><Plus size={16} /> Add another message</button>
-
-              {messages.map((item, index) => (
-                <div className="extra-message" key={item.id}>
-                  <div className="extra-title"><span>MESSAGE {index + 2}</span><button onClick={() => setMessages((items) => items.filter((m) => m.id !== item.id))}><Trash2 size={14} /></button></div>
-                  <textarea className="text-input message-input" rows={2} value={item.text} onChange={(e) => updateExtra(item.id, { text: e.target.value })} />
-                  <div className="two-fields">
-                    <input className="text-input" value={item.time} onChange={(e) => updateExtra(item.id, { time: e.target.value })} />
-                    <select className="text-input" value={item.side} onChange={(e) => updateExtra(item.id, { side: e.target.value as "left" | "right" })}><option value="left">Received</option><option value="right">Sent</option></select>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="form-content">
-              <div className="section-label"><span>CHAT DETAILS</span><i /></div>
-              <label className="field-label">Wallpaper image</label>
-              <button className="upload-box" onClick={() => fileRef.current?.click()}><ImagePlus size={20} /><span>{wallpaper ? "Change wallpaper" : "Upload your wallpaper"}</span><small>PNG, JPG or WEBP</small></button>
-              <input ref={fileRef} type="file" accept="image/*" hidden onChange={chooseWallpaper} />
-              {wallpaper && <button className="clear-wallpaper" onClick={() => setWallpaper("")}>Remove wallpaper</button>}
-              <div className="section-label section-spaced"><span>VISIBLE ELEMENTS</span><i /></div>
-              <label className="toggle-row"><span><b>Reaction bar</b><small>Show emoji reactions above the message</small></span><input type="checkbox" checked={showReactions} onChange={(e) => setShowReactions(e.target.checked)} /></label>
-              <label className="toggle-row"><span><b>Message context menu</b><small>Reply, forward, copy and more</small></span><input type="checkbox" checked={showMenu} onChange={(e) => setShowMenu(e.target.checked)} /></label>
-              <div className="section-label section-spaced"><span>REACTION PICKER</span><i /></div>
-              <div className="reaction-picker">{reactions.map((emoji) => <button key={emoji} className={selectedReaction === emoji ? "chosen" : ""} onClick={() => setSelectedReaction(selectedReaction === emoji ? "" : emoji)} aria-label={emoji}><EmojiArtwork emoji={emoji} /></button>)}</div>
-              <p className="helper-note">Select an emoji to display it as the active reaction.</p>
-            </div>
-          )}
-
-          <div className="panel-footer"><span><span className="footer-spark">✦</span> Made for your creativity</span><button onClick={() => { setText("tahu dan tempe is good, tahu diri is better"); setTime("09:02"); setMessages([]); setSelectedReaction(""); }}><RotateCcw size={13} /> Reset</button></div>
-        </aside>
-
-        <section className="preview-area">
-          <div className="preview-heading"><div><span className="eyebrow">LIVE CANVAS</span><h2>Preview</h2></div><span className="preview-size">864 × 1536 <span>•</span> PNG</span></div>
-          <div className="preview-stage">
-            <div className="phone-frame" ref={previewRef}>
-              <div className="chat-wallpaper" style={wallpaper ? { backgroundImage: `linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),url("${wallpaper}")` } : undefined}>
-                <div className="wallpaper-glow glow-one" /><div className="wallpaper-glow glow-two" /><div className="wallpaper-glow glow-three" />
-                {showReactions && (
-                  <div className="reaction-tray">
-                    {reactions.map((emoji) => <button key={emoji} onClick={() => setSelectedReaction(emoji)} aria-label={emoji}><EmojiArtwork emoji={emoji} /></button>)}
-                    <button className="reaction-plus" onClick={() => setSelectedReaction(selectedReaction ? "" : "✨")}><Plus size={27} /></button>
-                  </div>
-                )}
-                <div className="chat-content">
-                  {allMessages.map((item) => (
-                    <div className={`message-row ${item.side === "right" ? "sent-row" : ""}`} key={item.id}>
-                      <div className={`message-bubble ${item.side === "right" ? "sent-bubble" : ""}`}>
-                        <span>{item.text}</span><small>{item.time}{item.side === "right" && <Check size={12} />}</small>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                {selectedReaction && <div className="active-reaction">{selectedReaction}</div>}
-                {showMenu && (
-                  <div className="context-menu">
-                    <div className="menu-item"><span>Membalas</span><Reply size={25} /></div>
-                    <div className="menu-item"><span>Teruskan</span><Forward size={25} /></div>
-                    <div className="menu-item"><span>Salin</span><Copy size={24} /></div>
-                    <div className="menu-item"><span>Beri Bintang</span><Star size={25} /></div>
-                    <div className="menu-item delete-item"><span>Hapus</span><Trash2 size={24} /></div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-          <div className="preview-bottom"><span><span className="live-dot" /> Live preview</span><span>Changes appear instantly</span></div>
-        </section>
+          <div className="floating-chip chip-one"><MessageCircle size={15}/> IQC Maker</div><div className="floating-chip chip-two"><Sparkles size={15}/> Made for ideas</div>
+        </div>
+        <div className="hero-index">01 <span/> 06</div>
       </section>
-      <footer className="site-footer"><span>IQC MAKER <span className="footer-separator">/</span> CHAT MOCKUP STUDIO</span><span>Crafted with precision <span className="footer-spark">✦</span></span></footer>
+
+      <section className="tools-section" id="tools">
+        <div className="section-top"><div><span className="section-eyebrow">THE TOOLBOX</span><h2>Find your <em>creative flow.</em></h2><p>Pilih tool yang kamu butuhkan. Workspace baru akan hadir bertahap.</p></div><div className="tool-count">01 <span>/</span> 06 TOOLS</div></div>
+        <div className="tools-grid">{tools.map((tool,index)=>{const Icon=tool.icon;return <article className={`tool-card ${tool.active?"tool-active":"tool-soon"}`} key={tool.title}><div className="tool-card-head"><span className="tool-icon"><Icon size={20}/></span><span className={`tool-status ${tool.active?"status-live":""}`}>{tool.active&&<i/>}{tool.tag}</span></div><div className="tool-card-body"><span className="tool-number">0{index+1} / CANVAS TOOL</span><h3>{tool.title}</h3><p>{tool.description}</p></div>{tool.active?<Link href={tool.href} className="tool-link">Open tool <ArrowUpRight size={16}/></Link>:<div className="tool-link tool-disabled">Coming soon <Clock3 size={15}/></div>}</article>})}</div>
+      </section>
+
+      <section className="canvas-about" id="about"><div className="about-mark"><WandSparkles size={22}/></div><div><span className="section-eyebrow">A LITTLE ABOUT CANVAS ALL</span><h2>Less friction.<br/><em>More creation.</em></h2></div><p>Canvas All dirancang sebagai rumah untuk berbagai alat kreatif. Mulai dari tool sederhana seperti IQC Maker, lalu berkembang menjadi workspace dengan banyak kemungkinan.</p></section>
+      <footer className="canvas-footer"><span>CANVAS ALL <b>✳</b></span><span>BUILT FOR CREATIVITY · 2026</span></footer>
     </main>
   );
 }
