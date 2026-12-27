@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Kyamz Canvas — Creative Tools",
   description: "A simple collection of creative tools by Kyamz.",
-  applicationName: "Canvas All"
+  applicationName: "Kyamz Canvas"
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
