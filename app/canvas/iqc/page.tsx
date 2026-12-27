@@ -27,8 +27,6 @@ function IconButton({ children, onClick, label }: { children: React.ReactNode; o
 }
 
 export default function Home() {
-  const [contact, setContact] = useState("Alex");
-  const [status, setStatus] = useState("online");
   const [text, setText] = useState("tahu dan tempe is good, tahu diri is better");
   const [time, setTime] = useState("09:02");
   const [showReactions, setShowReactions] = useState(true);
@@ -89,7 +87,7 @@ export default function Home() {
       <header className="topbar">
         <a className="brand" href="/" aria-label="Kembali ke Canvas All">
           <span className="brand-mark"><MessageCircle size={19} strokeWidth={2.5} /></span>
-          <span>iqc<span className="brand-light">maker</span><small>CHAT MOCKUP STUDIO</small></span>
+          <span>Kyamz <span className="brand-light">Canvas</span><small>IQC MAKER / CHAT MOCKUP</small></span>
         </a>
         <div className="topbar-right">
           <span className="saved-state"><span className="live-dot" /> All changes saved</span>
@@ -113,13 +111,7 @@ export default function Home() {
 
           {activeTab === "message" ? (
             <div className="form-content">
-              <div className="section-label"><span>CONTACT DETAILS</span><i /></div>
-              <label className="field-label">Contact name</label>
-              <input className="text-input" value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Contact name" />
-              <label className="field-label">Contact status</label>
-              <input className="text-input" value={status} onChange={(e) => setStatus(e.target.value)} placeholder="online" />
-
-              <div className="section-label section-spaced"><span>CHAT MESSAGE</span><i /></div>
+              <div className="section-label"><span>CHAT MESSAGE</span><i /></div>
               <label className="field-label">Message text</label>
               <textarea className="text-input message-input" value={text} onChange={(e) => setText(e.target.value)} rows={3} />
               <div className="two-fields">
@@ -195,7 +187,7 @@ export default function Home() {
           <div className="preview-bottom"><span><span className="live-dot" /> Live preview</span><span>Changes appear instantly</span></div>
         </section>
       </section>
-      <footer className="site-footer"><span>IQC MAKER <span className="footer-separator">/</span> CHAT MOCKUP STUDIO</span><span>Crafted with precision <span className="footer-spark">✦</span></span></footer>
+      <footer className="site-footer"><span>KYAMZ CANVAS <span className="footer-separator">/</span> IQC MAKER</span><span>Crafted with precision <span className="footer-spark">✦</span></span></footer>
     </main>
   );
 }
