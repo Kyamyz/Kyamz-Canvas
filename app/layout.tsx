@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Canvas All — Creative Workspace",
-  description: "One creative workspace for many canvas tools. Create, edit, and explore with Canvas All.",
+  title: "Kyamz Canvas — Creative Tools",
+  description: "A simple collection of creative tools by Kyamz.",
   applicationName: "Canvas All"
 };
 
