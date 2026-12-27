@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "IQC Maker — Chat Mockup Studio",
-  description: "Create polished, customizable chat screenshot mockups with IQC Maker.",
-  applicationName: "IQC Maker"
+  title: "Canvas All — Creative Workspace",
+  description: "One creative workspace for many canvas tools. Create, edit, and explore with Canvas All.",
+  applicationName: "Canvas All"
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
