@@ -1,52 +1,27 @@
 "use client";
-
 import Link from "next/link";
-import { ArrowUpRight, WandSparkles, MessageCircle, Image, Type, Layers3, Sparkles, Shapes, Clock3, Palette } from "lucide-react";
+import { ArrowUpRight, Sparkles, WandSparkles, Grid2X2, BookOpen, MessageCircle, Image, Type, Palette, Shapes, Layers3 } from "lucide-react";
 
-const tools = [
-  { title: "IQC Maker", description: "Buat mockup percakapan bergaya chat dengan kontrol detail dan ekspor PNG.", href: "/canvas/iqc", icon: MessageCircle, tag: "Available", active: true },
-  { title: "Image Canvas", description: "Ruang kerja untuk membuat dan menyusun visual.", href: "#tools", icon: Image, tag: "Coming soon" },
-  { title: "Typography", description: "Eksplorasi tipografi, layout teks, dan komposisi.", href: "#tools", icon: Type, tag: "Coming soon" },
-  { title: "Layer Studio", description: "Kelola elemen desain dalam satu kanvas.", href: "#tools", icon: Layers3, tag: "Coming soon" },
-  { title: "Shape Builder", description: "Bentuk, susun, dan kreasikan elemen grafis.", href: "#tools", icon: Shapes, tag: "Coming soon" },
-  { title: "Color Lab", description: "Temukan kombinasi warna untuk karya berikutnya.", href: "#tools", icon: Palette, tag: "Coming soon" }
-];
-
-export default function Home() {
-  return (
-    <main className="canvas-home">
-      <header className="canvas-nav">
-        <Link href="/" className="canvas-brand"><span className="canvas-brand-icon"><WandSparkles size={19}/></span><span>canvas<span>all</span><small>CREATIVE WORKSPACE</small></span></Link>
-        <nav><a href="#tools">Explore tools</a><a href="#about">About</a></nav>
-        <a className="nav-cta" href="#tools">Open workspace <ArrowUpRight size={15}/></a>
-      </header>
-
-      <section className="canvas-hero">
-        <div className="hero-orb orb-a"/><div className="hero-orb orb-b"/>
-        <div className="hero-copy">
-          <div className="hero-kicker"><span className="kicker-dot"/> ONE SPACE. MANY POSSIBILITIES.</div>
-          <h1>Your ideas,<br/><em>in one canvas.</em></h1>
-          <p>Ruang kreatif serbaguna untuk membuat, mengedit, dan menyusun berbagai karya visual. Semua tools dalam satu tempat yang rapi.</p>
-          <div className="hero-actions"><a href="#tools" className="primary-cta">Explore canvas <ArrowUpRight size={17}/></a><span><Sparkles size={15}/> Simple tools, limitless ideas</span></div>
-        </div>
-        <div className="hero-art" aria-hidden="true">
-          <div className="art-window">
-            <div className="art-window-top"><span/><span/><span/><b>CANVAS / WORKSPACE</b></div>
-            <div className="art-grid"><div className="art-tile tile-main"><WandSparkles size={27}/><b>CREATE<br/>SOMETHING<br/><i>GREAT.</i></b><small>YOUR NEXT IDEA STARTS HERE</small></div><div className="art-tile tile-pink"><Sparkles size={24}/></div><div className="art-tile tile-line"><span/><span/><span/></div><div className="art-tile tile-green"><Layers3 size={25}/><b>Layers<br/>of ideas.</b></div></div>
-            <div className="art-window-foot"><span>∞ CREATIVE SPACE</span><span>READY TO CREATE ↗</span></div>
-          </div>
-          <div className="floating-chip chip-one"><MessageCircle size={15}/> IQC Maker</div><div className="floating-chip chip-two"><Sparkles size={15}/> Made for ideas</div>
-        </div>
-        <div className="hero-index">01 <span/> 06</div>
-      </section>
-
-      <section className="tools-section" id="tools">
-        <div className="section-top"><div><span className="section-eyebrow">THE TOOLBOX</span><h2>Find your <em>creative flow.</em></h2><p>Pilih tool yang kamu butuhkan. Workspace baru akan hadir bertahap.</p></div><div className="tool-count">01 <span>/</span> 06 TOOLS</div></div>
-        <div className="tools-grid">{tools.map((tool,index)=>{const Icon=tool.icon;return <article className={`tool-card ${tool.active?"tool-active":"tool-soon"}`} key={tool.title}><div className="tool-card-head"><span className="tool-icon"><Icon size={20}/></span><span className={`tool-status ${tool.active?"status-live":""}`}>{tool.active&&<i/>}{tool.tag}</span></div><div className="tool-card-body"><span className="tool-number">0{index+1} / CANVAS TOOL</span><h3>{tool.title}</h3><p>{tool.description}</p></div>{tool.active?<Link href={tool.href} className="tool-link">Open tool <ArrowUpRight size={16}/></Link>:<div className="tool-link tool-disabled">Coming soon <Clock3 size={15}/></div>}</article>})}</div>
-      </section>
-
-      <section className="canvas-about" id="about"><div className="about-mark"><WandSparkles size={22}/></div><div><span className="section-eyebrow">A LITTLE ABOUT CANVAS ALL</span><h2>Less friction.<br/><em>More creation.</em></h2></div><p>Canvas All dirancang sebagai rumah untuk berbagai alat kreatif. Mulai dari tool sederhana seperti IQC Maker, lalu berkembang menjadi workspace dengan banyak kemungkinan.</p></section>
-      <footer className="canvas-footer"><span>CANVAS ALL <b>✳</b></span><span>BUILT FOR CREATIVITY · 2026</span></footer>
-    </main>
-  );
+function BottomNav({active}:{active:string}) {
+  return <nav className="kc-bottom-nav" aria-label="Main navigation">
+    <Link className={active==="home"?"selected":""} href="/"><WandSparkles/><span>Home</span></Link>
+    <Link className={active==="menu"?"selected":""} href="/canvas"><Grid2X2/><span>Menu</span></Link>
+    <Link className={active==="about"?"selected":""} href="/about"><BookOpen/><span>About</span></Link>
+  </nav>;
+}
+const previews=[{name:"IQC Maker",desc:"Create chat mockups and export them as PNG.",icon:MessageCircle,href:"/canvas/iqc",ready:true},{name:"Image Canvas",desc:"A simple space for visual editing.",icon:Image},{name:"Typography",desc:"Build clean text compositions.",icon:Type},{name:"Color Studio",desc:"Explore palettes and color combinations.",icon:Palette},{name:"Shape Builder",desc:"Create and arrange simple shapes.",icon:Shapes},{name:"Layer Studio",desc:"Organize creative elements in layers.",icon:Layers3}];
+export default function Home(){
+ return <main className="kc-site">
+  <header className="kc-header"><Link href="/" className="kc-logo"><span className="kc-logo-icon"><WandSparkles size={18}/></span><span>Kyamz <b>Canvas</b><small>CREATIVE TOOLKIT</small></span></Link><Link href="/canvas" className="kc-header-link">Explore tools <ArrowUpRight size={15}/></Link></header>
+  <section className="kc-hero">
+   <div className="kc-hero-copy"><span className="kc-eyebrow"><i/> YOUR CREATIVE SPACE</span><h1>Create freely.<br/><em>Make it yours.</em></h1><p>A simple collection of creative tools, made to help you turn little ideas into something worth sharing.</p><Link href="/canvas" className="kc-primary">Explore canvas <ArrowUpRight size={17}/></Link></div>
+   <div className="kc-hero-visual" aria-label="Kyamz Canvas workspace preview"><div className="kc-preview-top"><span/><span/><span/><small>KYAMZ / CANVAS</small></div><div className="kc-preview-body"><div className="kc-preview-main"><Sparkles size={22}/><strong>IDEAS<br/>TAKE<br/><i>SHAPE.</i></strong><small>MAKE SOMETHING TODAY</small></div><div className="kc-preview-side"><div><MessageCircle/><b>Chat mockup</b><small>IQC Maker</small></div><div><Palette/><b>Color & style</b><small>Creative tools</small></div></div></div><div className="kc-preview-bottom">A LITTLE SPACE FOR BIG IDEAS <span>✳</span></div></div>
+   <div className="kc-hero-note"><span>01</span><i/> A workspace that grows with you</div>
+  </section>
+  <section className="kc-featured"><div><span className="kc-eyebrow">START CREATING</span><h2>One place. <em>Many tools.</em></h2><p>Everything you need, without the clutter.</p></div><Link href="/canvas" className="kc-text-link">View all tools <ArrowUpRight size={15}/></Link>
+   <div className="kc-feature-grid">{previews.slice(0,3).map((t,i)=>{const I=t.icon;return <Link href={t.ready?t.href:"/canvas"} className="kc-feature-card" key={t.name}><span className="kc-feature-icon"><I size={19}/></span><small>0{i+1} / TOOL</small><h3>{t.name}</h3><p>{t.desc}</p><span className="kc-card-arrow"><ArrowUpRight size={16}/></span></Link>})}</div>
+  </section>
+  <footer className="kc-footer"><span>KYAMZ CANVAS <b>✳</b></span><span>MADE FOR CREATIVITY</span></footer>
+  <BottomNav active="home"/>
+ </main>
 }
